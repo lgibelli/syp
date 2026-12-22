@@ -10,7 +10,7 @@
     "url": "https://github.com/lgibelli/syp"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=24.5"
   },
   "scripts": {
     "dev": "wxt",
