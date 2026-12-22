@@ -2,6 +2,7 @@
  * "Check services": read-only probes that tell which step of a service
  * integration fails. The report is the first thing to ask for in bug reports.
  */
+import type { SerializedError } from './job';
 import { browser } from 'wxt/browser';
 import { toSypError } from './errors';
 import type { ServiceId } from './model';
@@ -97,15 +98,33 @@ export async function checkService(
   return done();
 }
 
-/** Log lines quote playlist names; keep them out of a report meant to be shared. */
+/**
+ * Log lines quote playlist names; keep them out of a report meant to be shared.
+ * Greedy on purpose: a name may itself contain quotes, or be cut before its end.
+ */
 function hideNames(line: string): string {
-  return line.replace(/"[^"]*"/g, '"…"');
+  return line.replace(/".*"|".*$/s, '"…"');
+}
+
+/** Error details that are safe to share. Response bodies are reduced to their field names. */
+function describeJobError(error: SerializedError): string[] {
+  const d = error.details ?? {};
+  const lines = [`- code: ${error.code}`, `- message: ${hideNames(error.message)}`];
+  if (error.service) lines.push(`- service: ${error.service}`);
+  for (const key of ['label', 'status', 'signedIn', 'op'] as const)
+    if (d[key] !== undefined) lines.push(`- ${key}: ${hideNames(String(d[key]))}`);
+  if (typeof d.body === 'string') {
+    const fields = [...d.body.matchAll(/"([A-Za-z_]\w{0,40})"\s*:/g)].map((m) => m[1]);
+    lines.push(`- response fields: ${[...new Set(fields)].join(', ') || 'none'}`);
+  }
+  return lines;
 }
 
 export function formatReport(
   results: ServiceDiagnostics[],
   settings: Settings,
   extraLog: string[] = [],
+  jobError?: SerializedError,
 ): string {
   const manifest = browser.runtime.getManifest();
   const lines: string[] = [];
@@ -119,12 +138,16 @@ export function formatReport(
     lines.push('');
     lines.push(`## ${SERVICE_NAMES[r.service]}: ${r.ok ? 'OK' : 'FAILED'} (${r.at})`);
     for (const s of r.steps)
-      lines.push(`- ${s.ok ? '✓' : '✗'} ${s.name} (${s.ms} ms)${s.detail ? `: ${s.detail}` : ''}`);
+      lines.push(
+        `- ${s.ok ? '✓' : '✗'} ${s.name} (${s.ms} ms)` +
+          (s.detail ? `: ${s.ok ? s.detail : hideNames(s.detail)}` : ''),
+      );
   }
   if (extraLog.length) {
     lines.push('');
     lines.push('## Recent log');
     lines.push(...extraLog.slice(-60).map(hideNames));
   }
+  if (jobError) lines.push('', '## Job error', ...describeJobError(jobError));
   return lines.join('\n');
 }

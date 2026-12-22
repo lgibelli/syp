@@ -68,6 +68,24 @@ describe('SYP JSON', () => {
 });
 
 describe('CSV', () => {
+  it('neutralizes spreadsheet formulas and restores the text on import', () => {
+    const titles = ['=HYPERLINK("http://x","y")', '+', '-', '@home', "'=kept", "'Til I Collapse"];
+    const text = exportCsv([
+      {
+        name: '=1+1',
+        kind: 'playlist',
+        tracks: titles.map((title) => ({ title, artists: ['Ed Sheeran'], ids: {} })),
+      },
+    ]);
+    for (const row of parseCsv(text).slice(1))
+      for (const cell of row) expect(cell).not.toMatch(/^[=+\-@]/);
+    expect(text).toContain("'Til I Collapse");
+    expect(text).not.toContain("''Til");
+    const [playlist] = importCsv(text, 'x').playlists;
+    expect(playlist!.name).toBe('=1+1');
+    expect(playlist!.tracks.map((t) => t.title)).toEqual(titles);
+  });
+
   it('writes and reads RFC 4180', () => {
     const rows = [
       ['a', 'b,c', 'd"e', 'f\ng'],

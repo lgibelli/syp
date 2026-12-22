@@ -97,9 +97,8 @@ export function JobView({ id }: { id: string }) {
 
   const copyDiagnostics = async () => {
     const settings = await loadSettings();
-    const text = formatReport([], settings, [...jobManager.logFor(job.id), ...job.stats.log]);
-    const extra = job.error ? `\n## Job error\n${JSON.stringify(job.error, null, 2)}` : '';
-    await navigator.clipboard.writeText(text + extra);
+    const log = [...jobManager.logFor(job.id), ...job.stats.log];
+    await navigator.clipboard.writeText(formatReport([], settings, log, job.error));
     alert('Diagnostics copied to the clipboard. Paste them into a GitHub issue.');
   };
 

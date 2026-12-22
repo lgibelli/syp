@@ -2,9 +2,25 @@ import type { Playlist, ServiceId, Track } from '@/core/model';
 import { splitArtists } from '@/core/normalize';
 import { parseClock } from '@/core/util';
 
-/** RFC 4180 writer. */
+/**
+ * Titles and playlist names come from other people, and spreadsheets run cells
+ * starting with = + - @ as formulas. A leading apostrophe makes them plain text.
+ * Cells that already look guarded get one more, so `unguardCell` is an exact inverse.
+ */
+function guardCell(v: string): string {
+  return /^'*[=+\-@\t\r]/.test(v) ? `'${v}` : v;
+}
+
+export function unguardCell(v: string): string {
+  return /^'+[=+\-@\t\r]/.test(v) ? v.slice(1) : v;
+}
+
+/** RFC 4180 writer, safe to open in a spreadsheet. */
 export function toCsv(rows: readonly (readonly string[])[]): string {
-  const cell = (v: string) => (/[",\r\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
+  const cell = (raw: string) => {
+    const v = guardCell(raw);
+    return /[",\r\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v;
+  };
   return rows.map((r) => r.map(cell).join(',')).join('\r\n') + '\r\n';
 }
 
@@ -161,7 +177,7 @@ export function importCsv(
   text: string,
   fallbackName: string,
 ): { playlists: Playlist[]; warnings: string[] } {
-  const rows = parseCsv(text);
+  const rows = parseCsv(text).map((r) => r.map(unguardCell));
   const warnings: string[] = [];
   if (rows.length < 2) throw new Error('The CSV has no data rows');
   const header = rows[0]!;
