@@ -147,7 +147,7 @@ export function formatReport(
   }
   if (extraLog.length) {
     lines.push('');
-    lines.push('## Recent log');
+    lines.push('## Recent log (local time)');
     lines.push(...extraLog.slice(-60).map(hideNames));
   }
   if (jobError) lines.push('', '## Job error', ...describeJobError(jobError));

@@ -71,6 +71,13 @@ export function nowIso(): string {
   return new Date().toISOString();
 }
 
+/** Local time as "HH:MM:SS", for log lines people read. */
+export function clockTime(at = new Date()): string {
+  return [at.getHours(), at.getMinutes(), at.getSeconds()]
+    .map((n) => String(n).padStart(2, '0'))
+    .join(':');
+}
+
 export function isRecord(v: unknown): v is Record<string, unknown> {
   return typeof v === 'object' && v !== null && !Array.isArray(v);
 }

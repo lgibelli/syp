@@ -10,7 +10,7 @@ import { matchTrack, prefetchIsrcs, type MatchCacheLike } from './matching';
 import type { Candidate, MatchResult, Playlist, PlaylistRef, ServiceId, Track } from './model';
 import { SERVICE_NAMES } from './model';
 import type { Settings } from './settings';
-import { nowIso, sleep, template, truncate, uniqueBy } from './util';
+import { clockTime, nowIso, sleep, template, truncate, uniqueBy } from './util';
 import type { DestinationSnapshot, ServiceAdapter } from '@/services/types';
 
 export type JobEvent =
@@ -118,7 +118,7 @@ export class JobRunner {
   }
 
   log(line: string): void {
-    const stamped = `${new Date().toISOString().slice(11, 19)} ${line}`;
+    const stamped = `${clockTime()} ${line}`;
     this.job.stats.log.push(stamped);
     if (this.job.stats.log.length > 400)
       this.job.stats.log.splice(0, this.job.stats.log.length - 400);

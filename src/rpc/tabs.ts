@@ -27,24 +27,32 @@ export async function findServiceTab(service: ServiceId): Promise<Tab | undefine
   )[0];
 }
 
+/**
+ * Waits until the tab has loaded. Reads the status again and again instead of
+ * listening for `onUpdated`: a load that ends between reading the status and
+ * adding the listener would be missed, and the job would wait for nothing.
+ */
 export async function waitForTabComplete(tabId: number, timeoutMs = 45_000): Promise<void> {
-  const tab = await browser.tabs.get(tabId);
-  if (tab.status === 'complete') return;
-  await new Promise<void>((resolve, reject) => {
-    const timer = setTimeout(() => {
-      browser.tabs.onUpdated.removeListener(listener);
-      reject(
-        new SypError({ code: 'TabUnavailable', message: 'The service tab did not finish loading' }),
-      );
-    }, timeoutMs);
-    const listener = (id: number, info: Browser.tabs.OnUpdatedInfo) => {
-      if (id !== tabId || info.status !== 'complete') return;
-      clearTimeout(timer);
-      browser.tabs.onUpdated.removeListener(listener);
-      resolve();
-    };
-    browser.tabs.onUpdated.addListener(listener);
-  });
+  const deadline = Date.now() + timeoutMs;
+  for (;;) {
+    let tab: Tab;
+    try {
+      tab = await browser.tabs.get(tabId);
+    } catch (e) {
+      throw new SypError({
+        code: 'TabUnavailable',
+        message: 'The service tab was closed while loading',
+        cause: e,
+      });
+    }
+    if (tab.status === 'complete') return;
+    if (Date.now() >= deadline)
+      throw new SypError({
+        code: 'TabUnavailable',
+        message: 'The service tab did not finish loading',
+      });
+    await sleep(250);
+  }
 }
 
 export async function openServiceTab(service: ServiceId, active = false): Promise<Tab> {
