@@ -21,3 +21,9 @@ test-results/
 .DS_Store
 .idea/
 .vscode/
+
+# WXT
+.wxt/
+stats.html
+stats-*.json
+web-ext.config.ts

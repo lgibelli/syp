@@ -1,0 +1,40 @@
+{
+  "data": {
+    "searchV2": {
+      "tracksV2": {
+        "totalCount": 2,
+        "items": [
+          {
+            "matchedFields": ["NAME"],
+            "item": {
+              "data": {
+                "__typename": "Track",
+                "uri": "spotify:track:0VjIjW4GlUZAMYd2vXMi3b",
+                "name": "Blinding Lights",
+                "duration": { "totalMilliseconds": 200040 },
+                "contentRating": { "label": "NONE" },
+                "playability": { "playable": true },
+                "artists": { "items": [{ "uri": "spotify:artist:1Xyo4u8uXC1ZmMpatF05PJ", "profile": { "name": "The Weeknd" } }] },
+                "albumOfTrack": { "uri": "spotify:album:4yP0hdKOZPNshxUOjY0cZj", "name": "After Hours" }
+              }
+            }
+          },
+          {
+            "item": {
+              "data": {
+                "__typename": "Track",
+                "uri": "spotify:track:1111111111111111111111",
+                "name": "Blinding Lights (Live)",
+                "duration": { "totalMilliseconds": 230000 },
+                "contentRating": { "label": "NONE" },
+                "playability": { "playable": false },
+                "artists": { "items": [{ "profile": { "name": "The Weeknd" } }] },
+                "albumOfTrack": { "name": "Live Album" }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

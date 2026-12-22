@@ -1,0 +1,92 @@
+{
+  "data": {
+    "me": {
+      "library": {
+        "tracks": {
+          "__typename": "LibraryTracksPage",
+          "totalCount": 2,
+          "pagingInfo": {
+            "offset": 0,
+            "limit": 50
+          },
+          "items": [
+            {
+              "addedAt": {
+                "isoString": "2023-05-01T00:00:00Z"
+              },
+              "track": {
+                "_uri": "spotify:track:4cOdK2wGLETKBW3PvgPWqT",
+                "data": {
+                  "__typename": "Track",
+                  "name": "Never Gonna Give You Up",
+                  "duration": {
+                    "totalMilliseconds": 213573
+                  },
+                  "contentRating": {
+                    "label": "NONE"
+                  },
+                  "playability": {
+                    "playable": true
+                  },
+                  "artists": {
+                    "items": [
+                      {
+                        "uri": "spotify:artist:0gxyHStUsqpMadRV0Di1Qt",
+                        "profile": {
+                          "name": "Rick Astley"
+                        }
+                      }
+                    ]
+                  },
+                  "albumOfTrack": {
+                    "uri": "spotify:album:6N9PS4QXF1D0OWPk0Sxtb4",
+                    "name": "Whenever You Need Somebody"
+                  }
+                }
+              },
+              "__typename": "UserLibraryTrackResponse"
+            },
+            {
+              "addedAt": {
+                "isoString": "2023-05-02T00:00:00Z"
+              },
+              "track": {
+                "_uri": "spotify:track:2222222222222222222222",
+                "data": {
+                  "name": "Song Two",
+                  "uri": "spotify:track:2222222222222222222222",
+                  "duration": {
+                    "totalMilliseconds": 100000
+                  },
+                  "contentRating": {
+                    "label": "EXPLICIT"
+                  },
+                  "playability": {
+                    "playable": true
+                  },
+                  "artists": {
+                    "items": [
+                      {
+                        "profile": {
+                          "name": "A"
+                        }
+                      },
+                      {
+                        "profile": {
+                          "name": "B"
+                        }
+                      }
+                    ]
+                  },
+                  "albumOfTrack": {
+                    "name": "Two"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

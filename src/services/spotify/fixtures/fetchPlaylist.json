@@ -1,0 +1,151 @@
+{
+  "data": {
+    "playlistV2": {
+      "__typename": "Playlist",
+      "name": "Road Trip",
+      "description": "Windows down",
+      "ownerV2": {
+        "data": {
+          "__typename": "User",
+          "username": "lgibelli",
+          "name": "Luca"
+        }
+      },
+      "currentUserCapabilities": {
+        "canEditItems": true
+      },
+      "content": {
+        "__typename": "PlaylistItemsPage",
+        "totalCount": 4,
+        "pagingInfo": {
+          "offset": 0,
+          "limit": 200
+        },
+        "items": [
+          {
+            "uid": "uid1",
+            "addedAt": {
+              "isoString": "2024-01-02T10:00:00Z"
+            },
+            "itemV2": {
+              "__typename": "TrackResponseWrapper",
+              "data": {
+                "__typename": "Track",
+                "uri": "spotify:track:0VjIjW4GlUZAMYd2vXMi3b",
+                "name": "Blinding Lights",
+                "duration": {
+                  "totalMilliseconds": 200040
+                },
+                "contentRating": {
+                  "label": "NONE"
+                },
+                "playability": {
+                  "playable": true
+                },
+                "trackNumber": 9,
+                "artists": {
+                  "items": [
+                    {
+                      "uri": "spotify:artist:1Xyo4u8uXC1ZmMpatF05PJ",
+                      "profile": {
+                        "name": "The Weeknd"
+                      }
+                    }
+                  ]
+                },
+                "albumOfTrack": {
+                  "uri": "spotify:album:4yP0hdKOZPNshxUOjY0cZj",
+                  "name": "After Hours"
+                }
+              }
+            }
+          },
+          {
+            "uid": "uid2",
+            "addedAt": {
+              "isoString": "2024-01-03T10:00:00Z"
+            },
+            "itemV2": {
+              "__typename": "TrackResponseWrapper",
+              "data": {
+                "__typename": "Track",
+                "uri": "spotify:track:7qiZfU4dY1lWllzX7mPBI3",
+                "name": "Shape of You",
+                "duration": {
+                  "totalMilliseconds": 233712
+                },
+                "contentRating": {
+                  "label": "EXPLICIT"
+                },
+                "playability": {
+                  "playable": true
+                },
+                "artists": {
+                  "items": [
+                    {
+                      "uri": "spotify:artist:6eUKZXaKkcviH0Ku9w2n3V",
+                      "profile": {
+                        "name": "Ed Sheeran"
+                      }
+                    }
+                  ]
+                },
+                "albumOfTrack": {
+                  "uri": "spotify:album:3T4tUhGYeRNVUGevb0wThu",
+                  "name": "÷ (Deluxe)"
+                }
+              }
+            }
+          },
+          {
+            "uid": "uid3",
+            "addedAt": {
+              "isoString": "2024-01-04T10:00:00Z"
+            },
+            "itemV2": {
+              "__typename": "TrackResponseWrapper",
+              "data": {
+                "__typename": "LocalTrack",
+                "uri": "spotify:local:Someone:Album:Local+Song:180",
+                "name": "Local Song",
+                "trackDuration": {
+                  "totalMilliseconds": 180000
+                },
+                "artists": {
+                  "items": [
+                    {
+                      "profile": {
+                        "name": "Someone"
+                      }
+                    }
+                  ]
+                },
+                "albumOfTrack": {
+                  "name": "Album"
+                }
+              }
+            }
+          },
+          {
+            "uid": "ep1",
+            "addedAt": {
+              "isoString": "2024-01-02T00:00:00Z"
+            },
+            "itemV2": {
+              "__typename": "EpisodeOrChapterResponseWrapper",
+              "_uri": "spotify:episode:0000000000000000000EP1",
+              "data": {
+                "__typename": "Episode",
+                "name": "A podcast episode",
+                "episodeDuration": {
+                  "totalMilliseconds": 1800000
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "extensions": {}
+}

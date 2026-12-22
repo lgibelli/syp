@@ -1,0 +1,43 @@
+{
+  "data": {
+    "me": {
+      "libraryV3": {
+        "__typename": "LibraryPage",
+        "totalCount": 3,
+        "pagingInfo": { "offset": 0, "limit": 50 },
+        "items": [
+          {
+            "item": {
+              "_uri": "spotify:collection:tracks",
+              "data": { "__typename": "PseudoPlaylist", "uri": "spotify:collection:tracks", "name": "Liked Songs", "count": 1234 }
+            }
+          },
+          {
+            "item": {
+              "_uri": "spotify:playlist:37i9dQZF1DXcBWIGoYBM5M",
+              "data": {
+                "__typename": "Playlist",
+                "uri": "spotify:playlist:37i9dQZF1DXcBWIGoYBM5M",
+                "name": "Today's Top Hits",
+                "description": "Editorial",
+                "ownerV2": { "data": { "__typename": "User", "username": "spotify", "name": "Spotify" } }
+              }
+            }
+          },
+          {
+            "item": {
+              "_uri": "spotify:playlist:1A2B3C4D5E6F7G8H9I0JKL",
+              "data": {
+                "__typename": "Playlist",
+                "uri": "spotify:playlist:1A2B3C4D5E6F7G8H9I0JKL",
+                "name": "Road Trip",
+                "description": "",
+                "ownerV2": { "data": { "__typename": "User", "username": "lgibelli", "name": "Luca" } }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "created": { "data": [{ "id": "p.new1", "type": "library-playlists", "attributes": { "name": "Road Trip" } }] },
+  "storefront": { "data": [{ "id": "it", "type": "storefronts" }] },
+  "accountActive": { "meta": { "subscription": { "active": true, "storefront": "it" } } },
+  "error403": { "errors": [{ "id": "x", "title": "Forbidden", "detail": "Subscription required", "status": "403", "code": "40300" }] },
+  "bundleSnippet": "var t=\"eyJ0eXAiOiJKV1QiLCJhbGciOiJFUzI1NiIsImtpZCI6IldlYlBsYXlLaWQifQ.eyJpc3MiOiJBTVBXZWJQbGF5IiwiaWF0IjoxNzAwMDAwMDAwfQ.c2lnbmF0dXJl\";"
+}

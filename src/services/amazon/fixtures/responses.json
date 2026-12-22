@@ -1,0 +1,61 @@
+{
+  "playlists": {
+    "data": {
+      "user": {
+        "playlists": {
+          "edges": [
+            { "node": { "id": "11111111-2222-3333-4444-555555555555", "title": "Road Trip", "description": "Windows down", "visibility": "PRIVATE", "trackCount": 3, "lastModifiedDate": "2024-01-01T00:00:00Z" } },
+            { "node": { "id": "66666666-7777-8888-9999-000000000000", "title": "Chill", "description": null, "visibility": "PUBLIC", "trackCount": 0 } }
+          ],
+          "pageInfo": { "hasNextPage": true, "token": "CURSOR2" }
+        }
+      }
+    }
+  },
+  "playlistsLast": { "data": { "user": { "playlists": { "edges": [], "pageInfo": { "hasNextPage": false, "token": null } } } } },
+  "playlistTracks": {
+    "data": {
+      "playlist": {
+        "id": "11111111-2222-3333-4444-555555555555",
+        "title": "Road Trip",
+        "trackCount": 2,
+        "tracks": {
+          "edges": [
+            { "cursor": "c:entry1", "itemId": "entry1", "node": { "id": "B08XYZ1234", "title": "Blinding Lights", "isrc": "USUG11904206", "duration": 200.04, "album": { "id": "B08ALBUM", "title": "After Hours" }, "contributingArtists": { "edges": [{ "role": "PRIMARY", "node": { "id": "A1", "name": "The Weeknd" } }] } } },
+            { "cursor": "c:entry2", "itemId": "entry2", "node": { "id": "B08XYZ5678", "title": "Shape of You", "isrc": null, "duration": 233, "album": { "id": "B08ALB2", "title": "÷" }, "contributingArtists": { "edges": [{ "role": "PRIMARY", "node": { "id": "A2", "name": "Ed Sheeran" } }, { "role": "FEATURED", "node": { "id": "A3", "name": "Nobody" } }] } } }
+          ],
+          "pageInfo": { "hasNextPage": false, "token": null }
+        }
+      }
+    }
+  },
+  "badPagination": { "data": { "playlist": { "tracks": { "edges": [], "pageInfo": { "hasNextPage": true, "token": "" } } } } },
+  "liked": {
+    "data": {
+      "user": {
+        "tracks": {
+          "edges": [
+            { "likeState": "LIKE", "node": { "id": "B0LIKED001", "title": "Liked One", "isrc": "GB0000000001", "duration": 100, "album": { "id": "x", "title": "L" }, "contributingArtists": { "edges": [{ "role": "PRIMARY", "node": { "id": "A", "name": "Artist" } }] } } },
+            { "likeState": "NEUTRAL", "node": { "id": "B0NOTLIKED", "title": "Not Liked", "duration": 100, "contributingArtists": { "edges": [] } } }
+          ],
+          "pageInfo": { "hasNextPage": false }
+        }
+      }
+    }
+  },
+  "search": {
+    "data": {
+      "searchTracks": {
+        "edges": [
+          { "node": { "id": "B08XYZ1234", "title": "Blinding Lights", "isrc": "USUG11904206", "duration": 200, "album": { "id": "B08ALBUM", "title": "After Hours" }, "contributingArtists": { "edges": [{ "role": "PRIMARY", "node": { "id": "A1", "name": "The Weeknd" } }] } } }
+        ],
+        "edgeCount": 1
+      }
+    }
+  },
+  "created": { "data": { "createPlaylist": { "id": "new-uuid", "title": "Road Trip", "description": "", "visibility": "PRIVATE", "trackCount": 0 } } },
+  "appended": { "data": { "appendTracks": { "id": "new-uuid" } } },
+  "appendFailed": { "errors": [{ "message": "Track not found" }], "data": { "appendTracks": null } },
+  "unauthorized": { "errors": [{ "message": "Unauthorized: access token expired" }] },
+  "likeOk": { "data": { "setTrackLikeState": { "__typename": "Track" } } }
+}

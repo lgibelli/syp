@@ -1,0 +1,34 @@
+{
+  "data": [
+    {
+      "id": "i.lib1",
+      "type": "library-songs",
+      "attributes": {
+        "name": "Blinding Lights",
+        "artistName": "The Weeknd",
+        "albumName": "After Hours",
+        "durationInMillis": 200040,
+        "playParams": { "id": "i.lib1", "kind": "song", "isLibrary": true, "catalogId": "1499378108" },
+        "dateAdded": "2024-01-02T00:00:00Z"
+      },
+      "relationships": {
+        "catalog": {
+          "data": [
+            {
+              "id": "1499378108",
+              "type": "songs",
+              "attributes": { "name": "Blinding Lights", "artistName": "The Weeknd", "albumName": "After Hours", "durationInMillis": 200040, "isrc": "USUG11904206", "contentRating": "clean", "url": "https://music.apple.com/us/album/blinding-lights/1499378108?i=1499378108" }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "i.lib2",
+      "type": "library-songs",
+      "attributes": { "name": "Home Recording", "artistName": "Me", "durationInMillis": 90000, "playParams": { "id": "i.lib2" } },
+      "relationships": { "catalog": { "data": [] } }
+    }
+  ],
+  "meta": { "total": 2 }
+}
