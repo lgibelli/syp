@@ -1,0 +1,7 @@
+{
+  "createOk": { "playlistId": "PLnew123" },
+  "createGated": { "command": { "showEngagementPanelEndpoint": { "identifier": { "tag": "PAfeature_enablement" } } } },
+  "createError": { "error": { "code": 400, "message": "Something else" } },
+  "editOk": { "status": "STATUS_SUCCEEDED", "playlistEditResults": [{ "playlistEditVideoAddedResultData": { "videoId": "4NRXx6U8ABQ", "setVideoId": "setA" } }] },
+  "editFailed": { "status": "STATUS_FAILED" }
+}

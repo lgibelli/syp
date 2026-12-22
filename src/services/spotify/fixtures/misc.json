@@ -1,0 +1,9 @@
+{
+  "profileAttributes": { "data": { "me": { "profile": { "username": "lgibelli", "name": "Luca", "avatar": null } } } },
+  "persistedQueryNotFound": { "errors": [{ "message": "PersistedQueryNotFound", "extensions": { "code": "PERSISTED_QUERY_NOT_FOUND" } }], "data": null },
+  "addToPlaylistOk": { "data": { "addToPlaylist": { "__typename": "AddToPlaylistResponseSuccess", "playlist": { "__typename": "Playlist" } } } },
+  "addItemsToPlaylistOk": { "data": { "addItemsToPlaylist": { "__typename": "AddItemsToPlaylistPayload" } } },
+  "addToPlaylistRefused": { "errors": [{ "message": "Forbidden" }], "data": { "addToPlaylist": null } },
+  "created": { "uri": "spotify:playlist:NEWPLAYLIST0000000000X", "revision": "AAAAAA" },
+  "bundleSnippet": "x.l(\"fetchPlaylist\",\"query\",\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"),x.l(\"addToPlaylist\",\"mutation\",\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\");import(\"./search.3fa2b1c9d0.js\")"
+}

@@ -1,0 +1,80 @@
+{
+  "contents": {
+    "twoColumnBrowseResultsRenderer": {
+      "tabs": [
+        {
+          "tabRenderer": {
+            "content": {
+              "sectionListRenderer": {
+                "contents": [
+                  {
+                    "musicEditablePlaylistDetailHeaderRenderer": {
+                      "playlistId": "PLxyz",
+                      "header": {
+                        "musicResponsiveHeaderRenderer": {
+                          "title": { "runs": [{ "text": "Road Trip" }] },
+                          "subtitle": { "runs": [{ "text": "Playlist" }, { "text": " • " }, { "text": "Private" }, { "text": " • " }, { "text": "2024" }] },
+                          "secondSubtitle": { "runs": [{ "text": "3 songs" }, { "text": " • " }, { "text": "10 minutes" }] },
+                          "description": { "musicDescriptionShelfRenderer": { "description": { "runs": [{ "text": "Windows down" }] } } }
+                        }
+                      },
+                      "editHeader": { "musicPlaylistEditHeaderRenderer": { "privacy": "PRIVATE" } }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "secondaryContents": {
+        "sectionListRenderer": {
+          "contents": [
+            {
+              "musicPlaylistShelfRenderer": {
+                "playlistId": "PLxyz",
+                "contents": [
+                  {
+                    "musicResponsiveListItemRenderer": {
+                      "flexColumns": [
+                        { "musicResponsiveListItemFlexColumnRenderer": { "text": { "runs": [{ "text": "Blinding Lights", "navigationEndpoint": { "watchEndpoint": { "videoId": "4NRXx6U8ABQ" } } }] } } },
+                        { "musicResponsiveListItemFlexColumnRenderer": { "text": { "runs": [{ "text": "The Weeknd", "navigationEndpoint": { "browseEndpoint": { "browseId": "UCabc", "browseEndpointContextSupportedConfigs": { "browseEndpointContextMusicConfig": { "pageType": "MUSIC_PAGE_TYPE_ARTIST" } } } } }] } } },
+                        { "musicResponsiveListItemFlexColumnRenderer": { "text": { "runs": [{ "text": "After Hours", "navigationEndpoint": { "browseEndpoint": { "browseId": "MPREb_1", "browseEndpointContextSupportedConfigs": { "browseEndpointContextMusicConfig": { "pageType": "MUSIC_PAGE_TYPE_ALBUM" } } } } }] } } }
+                      ],
+                      "fixedColumns": [{ "musicResponsiveListItemFixedColumnRenderer": { "text": { "runs": [{ "text": "3:22" }] } } }],
+                      "badges": [{ "musicInlineBadgeRenderer": { "accessibilityData": { "accessibilityData": { "label": "Explicit" } } } }],
+                      "menu": {
+                        "menuRenderer": {
+                          "items": [
+                            { "menuNavigationItemRenderer": { "navigationEndpoint": { "watchEndpoint": { "videoId": "4NRXx6U8ABQ", "watchEndpointMusicSupportedConfigs": { "watchEndpointMusicConfig": { "musicVideoType": "MUSIC_VIDEO_TYPE_ATV" } } } } } },
+                            { "menuServiceItemRenderer": { "serviceEndpoint": { "playlistEditEndpoint": { "actions": [{ "setVideoId": "set1", "removedVideoId": "4NRXx6U8ABQ", "action": "ACTION_REMOVE_VIDEO" }] } } } }
+                          ]
+                        }
+                      },
+                      "overlay": { "musicItemThumbnailOverlayRenderer": { "content": { "musicPlayButtonRenderer": { "playNavigationEndpoint": { "watchEndpoint": { "videoId": "4NRXx6U8ABQ", "watchEndpointMusicSupportedConfigs": { "watchEndpointMusicConfig": { "musicVideoType": "MUSIC_VIDEO_TYPE_ATV" } } } } } } } }
+                    }
+                  },
+                  {
+                    "musicResponsiveListItemRenderer": {
+                      "musicItemRendererDisplayPolicy": "MUSIC_ITEM_RENDERER_DISPLAY_POLICY_GREY_OUT",
+                      "flexColumns": [
+                        { "musicResponsiveListItemFlexColumnRenderer": { "text": { "runs": [{ "text": "Gone Video" }] } } },
+                        { "musicResponsiveListItemFlexColumnRenderer": { "text": { "runs": [{ "text": "Someone" }] } } },
+                        { "musicResponsiveListItemFlexColumnRenderer": { "text": { "runs": [] } } }
+                      ],
+                      "fixedColumns": [{ "musicResponsiveListItemFixedColumnRenderer": { "text": { "simpleText": "4:01" } } }],
+                      "menu": { "menuRenderer": { "items": [{ "menuServiceItemRenderer": { "serviceEndpoint": { "playlistEditEndpoint": { "actions": [{ "setVideoId": "set2", "removedVideoId": "gone123" }] } } } }] } }
+                    }
+                  },
+                  {
+                    "continuationItemRenderer": { "continuationEndpoint": { "continuationCommand": { "token": "CONT_TOKEN_1", "request": "CONTINUATION_REQUEST_TYPE_BROWSE" } } }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

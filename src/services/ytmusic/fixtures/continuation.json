@@ -1,0 +1,24 @@
+{
+  "onResponseReceivedActions": [
+    {
+      "appendContinuationItemsAction": {
+        "continuationItems": [
+          {
+            "musicResponsiveListItemRenderer": {
+              "flexColumns": [
+                { "musicResponsiveListItemFlexColumnRenderer": { "text": { "runs": [{ "text": "Shape of You", "navigationEndpoint": { "watchEndpoint": { "videoId": "JGwWNGJdvx8" } } }] } } },
+                { "musicResponsiveListItemFlexColumnRenderer": { "text": { "runs": [{ "text": "Ed Sheeran", "navigationEndpoint": { "browseEndpoint": { "browseId": "UCdef", "browseEndpointContextSupportedConfigs": { "browseEndpointContextMusicConfig": { "pageType": "MUSIC_PAGE_TYPE_ARTIST" } } } } }] } } },
+                { "musicResponsiveListItemFlexColumnRenderer": { "text": { "runs": [{ "text": "÷", "navigationEndpoint": { "browseEndpoint": { "browseId": "MPREb_2" } } }] } } }
+              ],
+              "fixedColumns": [{ "musicResponsiveListItemFixedColumnRenderer": { "text": { "runs": [{ "text": "3:54" }] } } }],
+              "overlay": { "musicItemThumbnailOverlayRenderer": { "content": { "musicPlayButtonRenderer": { "playNavigationEndpoint": { "watchEndpoint": { "videoId": "JGwWNGJdvx8", "watchEndpointMusicSupportedConfigs": { "watchEndpointMusicConfig": { "musicVideoType": "MUSIC_VIDEO_TYPE_OMV" } } } } } } } }
+            }
+          },
+          {
+            "continuationItemRenderer": { "continuationEndpoint": { "commandExecutorCommand": { "commands": [{ "playlistVotingRefreshPopupCommand": {} }, { "continuationCommand": { "token": "CONT_TOKEN_2", "request": "CONTINUATION_REQUEST_TYPE_BROWSE" } }] } } }
+          }
+        ]
+      }
+    }
+  ]
+}

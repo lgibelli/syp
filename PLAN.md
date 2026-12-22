@@ -224,7 +224,7 @@ Confidence: **medium**. The read path is well trodden. Writes work but have shar
 - `profileAttributes`: session check and display name.
 
 **Write**
-- **Create playlist** is not GraphQL: `POST https://spclient.wg.spotify.com/playlist/v2/playlist` with an `UPDATE_LIST_ATTRIBUTES` op (name) returns the new URI. Then `addItemsToRootlist` (GraphQL) adds it to the user's library.
+- **Create playlist** is not GraphQL: `POST https://spclient.wg.spotify.com/playlist/v2/playlist` with an `UPDATE_LIST_ATTRIBUTES` op (name) returns the new URI. Then an `ADD` delta on `POST …/playlist/v2/user/<username>/rootlist/changes` files it into the library (the `addItemsToRootlist` GraphQL mutation was removed by 2026-12).
 - **Add tracks:** `addToPlaylist` with `{playlistUri, playlistItemUris[], newPosition: BOTTOM_OF_PLAYLIST}`, about 100 URIs per call (the real maximum is unknown; confirm in Phase 0).
 - ⚠️ **Writes can fail silently:** after about 5–10 rapid `addToPlaylist` calls Spotify returns 200 but drops the write. SYP must **pace writes 4–7s with jitter** and **re-read `totalCount` after each batch**, re-queuing any shortfall.
 

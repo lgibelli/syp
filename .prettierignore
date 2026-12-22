@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.wxt/
+coverage/
+playwright-report/
+test-results/
+package-lock.json
+public/
+**/fixtures/**/*.json
+tests/golden/data/
+PLAN.md
+LICENSE

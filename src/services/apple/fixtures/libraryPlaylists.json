@@ -1,0 +1,25 @@
+{
+  "next": "/v1/me/library/playlists?offset=100",
+  "data": [
+    {
+      "id": "p.abc123",
+      "type": "library-playlists",
+      "href": "/v1/me/library/playlists/p.abc123",
+      "attributes": {
+        "name": "Road Trip",
+        "canEdit": true,
+        "description": { "standard": "Windows down" },
+        "playParams": { "id": "p.abc123", "kind": "playlist", "isLibrary": true, "globalId": "pl.u-xyz" },
+        "isPublic": false,
+        "hasCatalog": true,
+        "dateAdded": "2024-01-01T00:00:00Z"
+      }
+    },
+    {
+      "id": "p.def456",
+      "type": "library-playlists",
+      "attributes": { "name": "From the Mac app", "canEdit": false, "playParams": { "id": "p.def456" } }
+    }
+  ],
+  "meta": { "total": 101 }
+}

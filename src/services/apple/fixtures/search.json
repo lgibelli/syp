@@ -1,0 +1,10 @@
+{
+  "results": {
+    "songs": {
+      "href": "/v1/catalog/us/search?term=blinding+lights&types=songs",
+      "data": [
+        { "id": "1499378108", "type": "songs", "attributes": { "name": "Blinding Lights", "artistName": "The Weeknd", "albumName": "After Hours", "durationInMillis": 200040, "isrc": "USUG11904206" } }
+      ]
+    }
+  }
+}

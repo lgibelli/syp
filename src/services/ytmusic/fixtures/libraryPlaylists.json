@@ -1,0 +1,46 @@
+{
+  "contents": {
+    "singleColumnBrowseResultsRenderer": {
+      "tabs": [
+        {
+          "tabRenderer": {
+            "content": {
+              "sectionListRenderer": {
+                "contents": [
+                  {
+                    "gridRenderer": {
+                      "items": [
+                        { "musicTwoRowItemRenderer": { "title": { "runs": [{ "text": "New playlist", "navigationEndpoint": { "createPlaylistEndpoint": {} } }] } } },
+                        {
+                          "musicTwoRowItemRenderer": {
+                            "title": { "runs": [{ "text": "Liked Music", "navigationEndpoint": { "browseEndpoint": { "browseId": "VLLM" } } }] },
+                            "subtitle": { "runs": [{ "text": "Auto playlist" }] }
+                          }
+                        },
+                        {
+                          "musicTwoRowItemRenderer": {
+                            "title": { "runs": [{ "text": "Road Trip", "navigationEndpoint": { "browseEndpoint": { "browseId": "VLPLxyz" } } }] },
+                            "subtitle": { "runs": [{ "text": "Luca" }, { "text": " • " }, { "text": "3 songs" }] },
+                            "menu": { "menuRenderer": { "items": [{ "menuNavigationItemRenderer": { "navigationEndpoint": { "playlistEditorEndpoint": { "playlistId": "PLxyz" } } } }] } }
+                          }
+                        },
+                        {
+                          "musicTwoRowItemRenderer": {
+                            "title": { "runs": [{ "text": "Someone's Mix", "navigationEndpoint": { "browseEndpoint": { "browseId": "VLPLother" } } }] },
+                            "subtitle": { "runs": [{ "text": "Other" }, { "text": " • " }, { "text": "1,234 songs" }] },
+                            "menu": { "menuRenderer": { "items": [] } }
+                          }
+                        }
+                      ],
+                      "continuations": [{ "nextContinuationData": { "continuation": "GRID_CONT" } }]
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

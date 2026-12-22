@@ -1,0 +1,7 @@
+{
+  "data": [
+    { "id": "1499378108", "type": "songs", "attributes": { "name": "Blinding Lights", "artistName": "The Weeknd", "albumName": "After Hours", "durationInMillis": 200040, "isrc": "USUG11904206", "contentRating": "clean" } },
+    { "id": "1500000000", "type": "songs", "attributes": { "name": "Blinding Lights", "artistName": "The Weeknd", "albumName": "Blinding Lights - Single", "durationInMillis": 200040, "isrc": "USUG11904206" } },
+    { "id": "1600000000", "type": "songs", "attributes": { "name": "Other Song", "artistName": "Other", "durationInMillis": 100000, "isrc": "GBXXX0000001", "contentRating": "explicit" } }
+  ]
+}

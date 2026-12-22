@@ -1,0 +1,21 @@
+{
+  "format": "syp",
+  "version": 1,
+  "exportedAt": "2026-10-21T00:00:00.000Z",
+  "generator": "SYP test",
+  "playlists": [
+    {
+      "name": "E2E Mix",
+      "kind": "playlist",
+      "tracks": [
+        { "title": "Blinding Lights", "artists": ["The Weeknd"], "album": "After Hours", "durationMs": 200040, "isrc": "USUG11904206", "ids": { "spotify": "0VjIjW4GlUZAMYd2vXMi3b" } },
+        { "title": "Shape of You", "artists": ["Ed Sheeran"], "album": "÷", "durationMs": 233712, "ids": {} }
+      ]
+    },
+    {
+      "name": "Second List",
+      "kind": "playlist",
+      "tracks": [{ "title": "Hello", "artists": ["Adele"], "album": "25", "durationMs": 295000, "ids": {} }]
+    }
+  ]
+}
