@@ -3,7 +3,7 @@
 A browser extension that exports, imports and copies playlists between **Spotify**, **YouTube Music**, **Apple Music** and **Amazon Music**, working directly inside the web players you're already logged into.
 
 - No developer API keys and no account to create
-- No servers: your playlists and sessions never leave your browser
+- No SYP server: it talks only to the music services you choose, from your own browser
 - Portable JSON and CSV export/import, so you keep a backup you own
 - Long transfers are saved and resumable; uncertain matches get a review step
 

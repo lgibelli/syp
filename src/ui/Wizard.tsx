@@ -248,11 +248,14 @@ export function Wizard() {
               SYP JSON, CSV (SYP, Exportify or TuneMyMusic columns), spotify-backup playlists.json,
               or a plain "Artist - Title" list.
             </p>
-            <input
-              type="file"
-              accept=".json,.csv,.txt,application/json,text/csv,text/plain"
-              onChange={(e) => void onFile(e.currentTarget.files?.[0])}
-            />
+            <label class="btn file-button">
+              Choose a file…
+              <input
+                type="file"
+                accept=".json,.csv,.txt,application/json,text/csv,text/plain"
+                onChange={(e) => void onFile(e.currentTarget.files?.[0])}
+              />
+            </label>
             {fileInfo ? (
               <p class="small">
                 Read <strong>{fileInfo.name}</strong> as {fileInfo.result.format}.{' '}
@@ -529,8 +532,8 @@ export function Wizard() {
               <p>
                 SYP acts like a fast user on your own account, using the web player you are logged
                 into. The services' terms discourage automation, so SYP paces its requests gently to
-                stay well within normal use and only touches your own playlists. Nothing leaves your
-                browser.
+                stay well within normal use and only touches your own playlists. Your data goes only
+                to the services you choose, never to us.
               </p>
               <label class="check">
                 <input

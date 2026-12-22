@@ -191,6 +191,24 @@ button:hover,
   border-color: var(--accent);
 }
 
+.file-button {
+  position: relative;
+}
+
+/* Hidden to the eye only, so it keeps keyboard focus. */
+.file-button input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.file-button:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 button:disabled {
   opacity: 0.5;
   cursor: not-allowed;

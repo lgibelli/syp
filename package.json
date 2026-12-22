@@ -1,6 +1,6 @@
 {
   "name": "syp",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Sync Your Playlists: export, import and copy playlists between Spotify, YouTube Music, Apple Music and Amazon Music, inside your own browser.",
   "private": true,
   "type": "module",
@@ -26,6 +26,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
+    "store:assets": "playwright test -c playwright.store.config.ts",
     "check": "npm run typecheck && npm run lint && npm run format:check && npm run test",
     "postinstall": "wxt prepare"
   },

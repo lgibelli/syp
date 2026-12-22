@@ -1,7 +1,15 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { Playlist } from '@/core/model';
-import { exportCsv, importCsv, mapColumns, parseCsv, toCsv } from '@/io/csv';
+import {
+  exportCsv,
+  guardCell,
+  importCsv,
+  mapColumns,
+  parseCsv,
+  toCsv,
+  unguardCell,
+} from '@/io/csv';
 import { baseName, importText } from '@/io/detect';
 import { exportFileName, slug } from '@/io/file';
 import { isSpotifyBackup, parseSpotifyBackup } from '@/io/spotify-backup';
@@ -68,6 +76,21 @@ describe('SYP JSON', () => {
 });
 
 describe('CSV', () => {
+  it('guards formulas behind other separators, and the guard is reversible', () => {
+    expect(guardCell('Hits;=HYPERLINK("x")')).toBe('Hits;\'=HYPERLINK("x")');
+    expect(guardCell('Hits; "=1+1"')).toBe('Hits;\' "=1+1"');
+    expect(guardCell('a\n=1')).toBe("a\n'=1");
+    expect(guardCell('Rock; Pop - Best of')).toBe('Rock; Pop - Best of');
+    const parts = ['=', '+', '-', "'", '"', ';', '\t', '\n', ' ', 'a'];
+    for (const x of parts)
+      for (const y of parts)
+        for (const z of parts)
+          for (const w of parts) {
+            const text = x + y + z + w;
+            expect(unguardCell(guardCell(text))).toBe(text);
+          }
+  });
+
   it('neutralizes spreadsheet formulas and restores the text on import', () => {
     const titles = ['=HYPERLINK("http://x","y")', '+', '-', '@home', "'=kept", "'Til I Collapse"];
     const text = exportCsv([

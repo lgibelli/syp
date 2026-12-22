@@ -67,6 +67,13 @@ export async function ensureServiceTab(service: ServiceId): Promise<number> {
   const tab = await openServiceTab(service, false);
   if (tab.id === undefined)
     throw new SypError({ code: 'TabUnavailable', message: 'Could not open a tab', service });
+  // Cookie-consent and sign-in pages live on other hosts, where SYP cannot run.
+  if (!(await findServiceTabs(service)).some((t) => t.id === tab.id))
+    throw new SypError({
+      code: 'NotLoggedIn',
+      message: 'its tab shows another page, such as a sign-in or cookie prompt',
+      service,
+    });
   return tab.id;
 }
 

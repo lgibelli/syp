@@ -100,10 +100,12 @@ export async function checkService(
 
 /**
  * Log lines quote playlist names; keep them out of a report meant to be shared.
- * Greedy on purpose: a name may itself contain quotes, or be cut before its end.
+ * Greedy on purpose: a name may itself contain quotes. When the text was cut
+ * short its last quote may be missing, so everything after the first one goes.
  */
 function hideNames(line: string): string {
-  return line.replace(/".*"|".*$/s, '"…"');
+  const cut = line.includes('…') || (line.match(/"/g)?.length ?? 0) % 2 === 1;
+  return line.replace(cut ? /".*$/s : /".*"/s, '"…"');
 }
 
 /** Error details that are safe to share. Response bodies are reduced to their field names. */

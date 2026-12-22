@@ -1,0 +1,28 @@
+name: Release
+
+# Pushing a tag such as v1.0.0 prepares a draft release with the store package.
+# Publishing the release and uploading to the Chrome Web Store stay manual.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Tag and package.json must agree
+        run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
+      - run: npm run check
+      - run: npm run zip
+      - run: gh release create "$GITHUB_REF_NAME" dist/*-chrome.zip --draft --notes-file CHANGELOG.md
+        env:
+          GH_TOKEN: ${{ github.token }}

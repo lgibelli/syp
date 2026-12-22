@@ -76,10 +76,12 @@ the services' own pages):
 - [x] Tab closed while matching, then resumed: no duplicates, review step included.
 - [x] Tab closed at the start of the write phase, then resumed: no duplicates.
 
-Still open:
+Covered end to end against a mock service (`tests/e2e/ytmusic.spec.ts`), not live:
 
-- [ ] Tab closed after the tracks were sent but before they were confirmed (unit tests only).
-- [ ] Signed-out session and unavailable playlist in the real extension (unit tests only).
+- [x] Signed-out answers (recovered by a reload, or paused), a playlist that is no
+      longer available, and a tab closed after sending tracks but before confirming.
+
+Still open:
 
 - [ ] `edit_playlist` with 100 actions; behaviour above 100.
 - [ ] Creation gate behaviour on a fresh account; `videoIds` inline on create.

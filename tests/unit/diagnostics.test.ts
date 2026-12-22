@@ -11,6 +11,7 @@ describe('diagnostics report', () => {
     const report = formatReport([], DEFAULT_SETTINGS, [
       'reading "Songs for "Anna" 2024" from Spotify',
       'error [Unknown]: could not read "Secret pla…',
+      'batch of 4 failed ({"visitor":"abc","token":Secret-tail…), splitting',
     ]);
     expect(report).toContain('reading "…" from Spotify');
     expect(report).not.toMatch(/Anna|2024|Secret/);

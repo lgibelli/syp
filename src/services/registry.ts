@@ -27,11 +27,11 @@ export function allServices(): ServiceInfo[] {
 }
 
 const NOTES: Partial<Record<ServiceId, string>> = {
-  spotify: 'Writes are paced slowly because Spotify silently drops rapid adds.',
+  spotify: 'Songs are added slowly, because Spotify can lose some when they arrive too fast.',
   ytmusic:
-    'Playlists are capped at 5,000 items. Creating many playlists quickly can be gated by YouTube.',
+    'Up to 5,000 songs per playlist. YouTube may pause you if you create many playlists in a short time.',
   apple:
-    'Experimental, not yet tested with a real account. About 250 requests per hour; "Library Songs" stands in for favourites.',
+    'Experimental, not yet tested with a real account. Large playlists take a while, because Apple limits requests per hour.',
   amazon: 'Experimental, not yet tested with a real account.',
 };
 

@@ -6,20 +6,39 @@ import { test as base, chromium, type BrowserContext } from '@playwright/test';
 const EXTENSION_PATH = path.resolve('dist/chrome-mv3');
 
 /** Launches Chromium with the unpacked build loaded. Run `npm run build` first. */
-export const test = base.extend<{ context: BrowserContext; extensionId: string }>({
-  // eslint-disable-next-line no-empty-pattern
-  context: async ({}, use) => {
+export const test = base.extend<{
+  /** Service hosts granted at install, because tests cannot answer Chrome's permission prompt. */
+  grantedHosts: string[];
+  context: BrowserContext;
+  extensionId: string;
+}>({
+  grantedHosts: [[], { option: true }],
+  context: async ({ grantedHosts }, use) => {
     if (!fs.existsSync(path.join(EXTENSION_PATH, 'manifest.json'))) {
       throw new Error(`No build at ${EXTENSION_PATH}. Run "npm run build" first.`);
     }
-    const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'syp-e2e-'));
-    const context = await chromium.launchPersistentContext(userDataDir, {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'syp-e2e-'));
+    let extension = EXTENSION_PATH;
+    if (grantedHosts.length > 0) {
+      extension = path.join(tmp, 'extension');
+      fs.cpSync(EXTENSION_PATH, extension, { recursive: true });
+      const file = path.join(extension, 'manifest.json');
+      const manifest = JSON.parse(fs.readFileSync(file, 'utf8')) as Record<string, unknown>;
+      manifest.host_permissions = grantedHosts;
+      fs.writeFileSync(file, JSON.stringify(manifest));
+    }
+    const context = await chromium.launchPersistentContext(path.join(tmp, 'profile'), {
       channel: 'chromium',
-      args: [`--disable-extensions-except=${EXTENSION_PATH}`, `--load-extension=${EXTENSION_PATH}`],
+      args: [
+        `--disable-extensions-except=${extension}`,
+        `--load-extension=${extension}`,
+        // Tests never reach the real services: only routed requests get an answer.
+        '--host-resolver-rules=MAP * ~NOTFOUND',
+      ],
     });
     await use(context);
     await context.close();
-    fs.rmSync(userDataDir, { recursive: true, force: true });
+    fs.rmSync(tmp, { recursive: true, force: true });
   },
   extensionId: async ({ context }, use) => {
     let [worker] = context.serviceWorkers();

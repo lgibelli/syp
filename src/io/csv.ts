@@ -4,15 +4,22 @@ import { parseClock } from '@/core/util';
 
 /**
  * Titles and playlist names come from other people, and spreadsheets run cells
- * starting with = + - @ as formulas. A leading apostrophe makes them plain text.
- * Cells that already look guarded get one more, so `unguardCell` is an exact inverse.
+ * starting with = + - @ as formulas. An apostrophe in front makes them plain
+ * text. In many locales Excel splits CSV files on semicolons, so the text after
+ * a separator inside a cell needs the same care. Text that already looks guarded
+ * gets one more apostrophe, which makes `unguardCell` an exact inverse.
  */
-function guardCell(v: string): string {
-  return /^'*[=+\-@\t\r]/.test(v) ? `'${v}` : v;
+const FORMULA_AHEAD = `(?=['" ]*[=+\\-@\\t\\r\\n])`;
+const CELL_START = '(?<=^|[;\\t\\r\\n])';
+const GUARD_RE = new RegExp(CELL_START + FORMULA_AHEAD, 'g');
+const UNGUARD_RE = new RegExp(`${CELL_START}'${FORMULA_AHEAD}`, 'g');
+
+export function guardCell(v: string): string {
+  return v.replace(GUARD_RE, "'");
 }
 
 export function unguardCell(v: string): string {
-  return /^'+[=+\-@\t\r]/.test(v) ? v.slice(1) : v;
+  return v.replace(UNGUARD_RE, '');
 }
 
 /** RFC 4180 writer, safe to open in a spreadsheet. */

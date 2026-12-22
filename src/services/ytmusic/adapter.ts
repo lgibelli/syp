@@ -375,7 +375,7 @@ export class YtmusicAdapter extends BaseAdapter implements ServiceAdapter {
 
   private classify(resp: AgentResponse, endpoint: string): unknown {
     const json = resp.body ? safeJson(resp.body) : undefined;
-    const message = asString(get(json, 'error', 'message')) ?? truncate(resp.body, 160);
+    const message = asString(get(json, 'error', 'message')) ?? 'no error message';
     if (resp.status === 401 && this.authMode === 'full') {
       // Try the legacy single-hash Authorization once before giving up.
       this.authMode = 'legacy';

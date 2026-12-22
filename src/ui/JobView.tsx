@@ -211,7 +211,7 @@ export function JobView({ id }: { id: string }) {
                 Download {dest.format === 'syp' ? 'SYP JSON' : 'CSV'}
               </button>
             ) : null}
-            {unmatched.length > 0 && !active ? (
+            {unmatched.length > 0 && !active && job.status !== 'review' ? (
               <button
                 onClick={() =>
                   downloadText(

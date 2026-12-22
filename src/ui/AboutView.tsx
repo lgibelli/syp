@@ -1,5 +1,5 @@
 import { browser } from 'wxt/browser';
-import { REPO_URL as REPO } from './links';
+import { PRIVACY_URL, REPO_URL as REPO } from './links';
 
 /** The AGPL-3.0 "Appropriate Legal Notices" live here. */
 export function AboutView() {
@@ -34,6 +34,11 @@ export function AboutView() {
           SYP has no server, no account and no telemetry. It works inside the web players you are
           already logged into and talks only to those services, with your own session, when you ask
           it to. Your playlists, matches and settings stay in your browser's local storage.
+        </p>
+        <p>
+          <a href={PRIVACY_URL} target="_blank" rel="noreferrer">
+            Read the full privacy policy
+          </a>
         </p>
       </div>
       <div class="card stack">
