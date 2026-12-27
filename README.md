@@ -1,6 +1,10 @@
-# SYP — Sync Your Playlists
+<p align="center"><img src="docs/images/icon.png" width="128" alt="SYP icon"></p>
+
+<h1 align="center">SYP — Sync Your Playlists</h1>
 
 A browser extension that exports, imports and copies playlists between **Spotify**, **YouTube Music**, **Apple Music** and **Amazon Music**, working directly inside the web players you're already logged into.
+
+<p align="center"><img src="store-assets/screenshot-1-choose-playlists-1280x800.png" width="900" alt="Choosing the playlists to copy"></p>
 
 - No developer API keys and no account to create
 - No SYP server: it talks only to the music services you choose, from your own browser
