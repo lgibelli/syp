@@ -55,6 +55,16 @@
     "wxt": "0.21.5"
   },
   "overrides": {
-    "confbox": "0.3.1"
+    "confbox": "0.3.1",
+    "linkedom": {
+      "domutils": "^4.1.0",
+      "htmlparser2": {
+        "domutils": "^4.1.0"
+      }
+    },
+    "node-html-parser": "^9.0.20",
+    "multimatch": {
+      "minimatch": "^11.0.8"
+    }
   }
 }
